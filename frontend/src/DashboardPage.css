@@ -1,0 +1,68 @@
+.sj-dashboard-stats,
+.sj-dashboard-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.sj-dashboard-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.sj-dashboard-stats a {
+  display: grid;
+  gap: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sj-dashboard-stats strong {
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+.sj-dashboard-blue {
+  background: #eaf2f9;
+  color: #315b7d;
+}
+
+.sj-dashboard-amber {
+  background: #fbf1d3;
+  color: #765510;
+}
+
+.sj-dashboard-green {
+  background: #e7f0e8;
+  color: #34644d;
+}
+
+.sj-dashboard-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.sj-dashboard-grid h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.sj-dashboard-grid a {
+  color: var(--sj-brand);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .sj-dashboard-stats,
+  .sj-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+  .sj-dashboard-grid {
+  grid-auto-rows: auto;
+}
+}
+.sj-dashboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}

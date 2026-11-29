@@ -7,7 +7,6 @@ import {
 } from 'react'
 import type { FormEvent } from 'react'
 import './App.css'
-
 import ProfileEditor from './ProfileEditor'
 import SkillManager from './SkillManager'
 import Avatar from './Avatar'
@@ -16,6 +15,7 @@ import MyAvailabilityPage from './MyAvailabilityPage'
 import BookingRequestsPage from './BookingRequestsPage'
 import SessionsPage from './SessionsPage'
 import RewardsPage from './RewardsPage'
+import DashboardPage from './DashboardPage'
 import { LanguageProvider, LanguageSwitcher } from './LanguageProvider'
 import NotificationBell from './NotificationBell'
 import { translateMessage, useLanguage } from './i18n'
@@ -95,7 +95,7 @@ function AppContent() {
   const isBookingRequestsPage = route.split('?')[0] === '#/bookings'
   const isSessionsPage = route === '#/sessions'
   const isRewardsPage = route === '#/rewards'
-
+const isDashboardPage = route === '#/dashboard'
   const isExplorePage =
     !isProfilePage
     && !isSkillsPage
@@ -103,6 +103,7 @@ function AppContent() {
     && !isBookingRequestsPage
     && !isSessionsPage
     && !isRewardsPage
+    && !isDashboardPage
 
   const levelLabels: Record<string, string> = {
     BEGINNER: t('beginner'),
@@ -420,6 +421,14 @@ function AppContent() {
               >
                 {t('rewards')}
               </a>
+              <a
+  href="#/dashboard"
+  className={isDashboardPage ? 'is-active' : ''}
+  aria-current={isDashboardPage ? 'page' : undefined}
+  onClick={clearPageMessages}
+>
+  Dashboard
+</a>
             </nav>
           )}
         </div>
@@ -627,8 +636,13 @@ function AppContent() {
             token={token}
             onSessionExpired={handleSessionExpired}
           />
-                ) : isRewardsPage ? (
+                       ) : isRewardsPage ? (
           <RewardsPage />
+        ) : isDashboardPage ? (
+          <DashboardPage
+  token={token}
+  onSessionExpired={handleSessionExpired}
+/>
         ) : teacherId !== null ? (
           <TeacherProfilePage
             key={teacherId}
